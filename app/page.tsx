@@ -1,69 +1,118 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { Calculadora } from "@/components/Calculadora";
+import { empresa } from "@/lib/empresa";
+
+export default function Inicio() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="mx-auto max-w-6xl px-4 sm:px-8">
+      {/* Abertura: o título de um lado, a conta do Rodagem do outro, e a faixa da estrada entre eles. */}
+      <div className="grid gap-10 pt-10 pb-20 lg:grid-cols-[1fr_auto_minmax(0,30rem)] lg:items-center lg:gap-14 lg:pt-16">
+        <div>
+          <h1 className="largo max-w-[14ch] text-[clamp(2.5rem,6.5vw,4.75rem)] leading-[1.02] font-extrabold">
+            Aplicativos para as contas do dia a dia.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-[46ch] text-lg text-cinza">
+            Somos uma empresa brasileira de desenvolvimento de software. Fazemos apps que
+            respondem perguntas práticas com números do seu uso real, e guardam seus dados no seu
+            aparelho.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div aria-hidden className="faixa-h lg:hidden" />
+        <div aria-hidden className="faixa-v hidden self-stretch lg:block" />
+
+        <Calculadora />
+      </div>
+
+      <section id="rodagem" aria-labelledby="rodagem-titulo" className="scroll-mt-8 border-t border-linha pt-16">
+        <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-14">
+          <Image
+            src="/rodagem-icone.png"
+            alt="Ícone do Rodagem: um R branco com um mostrador e uma estrada, sobre fundo grafite"
+            width={128}
+            height={128}
+            className="size-24 rounded-[22%] shadow-[0_12px_32px_-12px_rgba(27,35,48,0.55)] md:size-32"
+          />
+          <div className="max-w-[62ch]">
+            <h2 id="rodagem-titulo" className="largo text-4xl font-extrabold sm:text-5xl">
+              Rodagem
+            </h2>
+            <p className="mt-4 text-lg">
+              Quanto o seu carro custa de verdade, por quilômetro, por viagem e por mês.
+            </p>
+            <ul className="mt-6 space-y-3 text-cinza">
+              <li>Mede o consumo real do carro entre dois tanques cheios.</li>
+              <li>Compara etanol e gasolina com o consumo medido, não com a regra dos 70%.</li>
+              <li>Calcula o custo de uma viagem antes de você sair.</li>
+              <li>Funciona sem cadastro. Os registros ficam só no seu celular.</li>
+            </ul>
+            <p className="mt-8 text-sm text-cinza">
+              Em breve no Google Play.{" "}
+              <Link className="link text-grafite" href="/rodagem/privacidade/">
+                Política de Privacidade
+              </Link>{" "}
+              e{" "}
+              <Link className="link text-grafite" href="/rodagem/termos/">
+                Termos de Uso
+              </Link>
+              .
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section id="empresa" aria-labelledby="empresa-titulo" className="mt-24 scroll-mt-8 border-t border-linha pt-16">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14">
+          <div>
+            <h2 id="empresa-titulo" className="largo text-3xl font-extrabold">
+              Fale com a gente
+            </h2>
+            <p className="mt-4 text-cinza">
+              Dúvidas sobre os apps, sobre seus dados ou propostas de trabalho: escreva para o
+              e-mail ao lado.
+            </p>
+          </div>
+
+          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            <Dado termo="E-mail">
+              <a className="link" href={`mailto:${empresa.email}`}>
+                {empresa.email}
+              </a>
+            </Dado>
+            {empresa.telefone && empresa.telefoneLink && (
+              <Dado termo="Telefone">
+                <a className="link" href={`tel:${empresa.telefoneLink}`}>
+                  {empresa.telefone}
+                </a>
+              </Dado>
+            )}
+            <Dado termo="Endereço">
+              <address className="not-italic">
+                {empresa.endereco.map((linha) => (
+                  <span key={linha} className="block">
+                    {linha}
+                  </span>
+                ))}
+              </address>
+            </Dado>
+            <Dado termo="Razão social">
+              {empresa.razaoSocial}
+              <span className="block text-cinza">CNPJ {empresa.cnpj}</span>
+            </Dado>
+          </dl>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function Dado({ termo, children }: { termo: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="text-sm font-medium text-cinza">{termo}</dt>
+      <dd className="mt-1 font-medium">{children}</dd>
     </div>
   );
 }

@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
+/*
+ * Tokens. O site sai do mundo do Rodagem: asfalto, grafite e a faixa amarela
+ * da estrada. O amarelo é gráfico, nunca cor de texto — sobre o fundo claro
+ * ele não passa em contraste.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --asfalto: #eef0ee;
+  --superficie: #f8f9f7;
+  --grafite: #1b2330;
+  --cinza: #556070;
+  --linha: #d3d8d6;
+  --faixa: #f2c200;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --asfalto: #151a21;
+    --superficie: #1c222b;
+    --grafite: #eceeea;
+    --cinza: #a3acb8;
+    --linha: #2e3641;
+    --faixa: #f2c200;
+  }
+}
+
+@theme inline {
+  --color-asfalto: var(--asfalto);
+  --color-superficie: var(--superficie);
+  --color-grafite: var(--grafite);
+  --color-cinza: var(--cinza);
+  --color-linha: var(--linha);
+  --color-faixa: var(--faixa);
+  --font-sans: var(--font-archivo);
+}
+
+html {
+  background: var(--asfalto);
+  color: var(--grafite);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Títulos com a largura expandida da Archivo: lê como placa de estrada. */
+.largo {
+  font-stretch: 125%;
+  letter-spacing: -0.015em;
+}
+
+/* Faixa tracejada da estrada: vertical no desktop, horizontal no celular. */
+.faixa-h {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--faixa) 0 28px,
+    transparent 28px 48px
+  );
+  height: 6px;
+}
+.faixa-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--faixa) 0 28px,
+    transparent 28px 48px
+  );
+  width: 6px;
+}
+
+/* Link: grafite com sublinhado amarelo grosso, que é a faixa outra vez. */
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--faixa);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 150ms;
+}
+.link:hover {
+  text-decoration-thickness: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--grafite);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--faixa);
+  color: #1b2330;
 }
