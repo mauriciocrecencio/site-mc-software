@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/1hbv42m7h3iia.css","style"]
 :HL["/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"JkVz90XLpXLDNMs0HFq2S","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"YJSbIZVS-St4e3voq5gbV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
