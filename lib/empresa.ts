@@ -18,4 +18,4 @@ export const empresa = {
   ],
 } as const;
 
-export const atualizacaoDocumentosRodagem = "25 de novembro de 2026";
+export const atualizacaoDocumentosRodagem = "27 de novembro de 2026";

@@ -50,6 +50,14 @@ export default function Privacidade() {
           ],
         },
         {
+          id: "estatisticas",
+          titulo: "Estatísticas de uso",
+          paragrafos: [
+            "Para entender quais recursos são mais úteis e onde o app pode melhorar, enviamos ao PostHog estatísticas anônimas de uso: quais telas foram abertas, quais ações foram feitas (por exemplo, “registrou um abastecimento”), modelo e sistema do aparelho, versão do app e falhas técnicas. Cada instalação recebe um código aleatório, sem ligação com seu nome, e-mail ou conta.",
+            "Essas estatísticas nunca incluem o conteúdo dos seus registros: valores, litros, quilometragem, nomes de veículos, postos ou anotações continuam só no aparelho. Você pode desligar o envio a qualquer momento em Ajustes → Preferências → Estatísticas de uso.",
+          ],
+        },
+        {
           id: "permissoes",
           titulo: "Permissões",
           paragrafos: [
